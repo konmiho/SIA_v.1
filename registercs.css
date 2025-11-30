@@ -1,0 +1,157 @@
+/* -------------------------------------
+    GLOBAL THEME VARIABLES (MATCH LOGIN)
+------------------------------------- */
+:root {
+    --bg: #050814;
+    --panel: #0c121e;
+    --panel2: #141b2e;
+    --accent: #4ea8ff;
+    --text: #e8f1ff;
+    --muted: #8fa3c3;
+    --radius: 12px;
+    --shadow: 0 12px 40px rgba(0,20,60,0.55);
+
+    --main-gradient: radial-gradient(circle at 50% 120%, #1e2840 0%, #0c121e 60%, var(--bg) 100%);
+    --error: #f04747;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* -------------------------------------
+    BODY & BACKGROUND
+------------------------------------- */
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: "Verdana", "Roboto", Arial, sans-serif;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Half-circle gradient */
+.gradient-background {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--main-gradient);
+}
+
+/* -------------------------------------
+    REGISTER CARD (MATCH LOGIN CARD)
+------------------------------------- */
+.register-card {
+    background: var(--panel);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 380px;
+    text-align: center;
+    color: var(--text);
+    z-index: 10;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.register-card h2 {
+    margin: 5px 0 25px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* -------------------------------------
+    ERROR MESSAGE
+------------------------------------- */
+.form-error {
+    color: var(--error);
+    background: rgba(240, 71, 71, 0.2);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* -------------------------------------
+    FORM INPUTS (SAME AS LOGIN)
+------------------------------------- */
+.register-card form input[type="text"],
+.register-card form input[type="password"] {
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 16px;
+    outline: none;
+}
+
+.register-card form input:focus {
+    border-color: var(--accent);
+}
+
+/* -------------------------------------
+    SUBMIT BUTTON
+------------------------------------- */
+.register-card form input[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(78,168,255,0.3);
+}
+
+.register-card form input[type="submit"]:hover {
+    background: #3b98e6;
+    box-shadow: 0 4px 18px rgba(78,168,255,0.5);
+}
+
+/* -------------------------------------
+    FOOTER / LINK
+------------------------------------- */
+.register-card p {
+    margin-top: 25px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.register-card a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-card a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+/* -------------------------------------
+    MOBILE
+------------------------------------- */
+@media (max-width: 420px) {
+    .register-card {
+        width: 90%;
+        padding: 30px;
+    }
+
+    .register-card h2 {
+        font-size: 24px;
+    }
+}

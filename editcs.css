@@ -1,0 +1,239 @@
+/* -------------------------------------
+   GLOBAL THEME (Blue Theme Conversion) 💙
+------------------------------------- */
+:root {
+    /* Body background */
+    --bg: #050814; 
+    --panel: rgba(255,255,255,0.02); /* darker main panel */
+    --panel2: rgba(0,0,0,0.35); /* darker sidebar panel */
+    --accent: #4ea8ff;
+    --text: #e8f1ff;
+    --muted: #8fa3c3;
+    --radius: 12px;
+    --shadow: 0 12px 40px rgba(0,20,60,0.55); /* Matched new shadow color */
+    --gap: 14px;
+    --pad: 22px;
+
+    /* Added main gradient background from target theme */
+    --main-gradient: radial-gradient(circle at 50% 120%, #1e2840 0%, #0c121e 60%, #050814 100%);
+
+    /* Assuming vote colors are needed even for a settings page for consistency */
+    --vote-up: var(--accent);
+    --vote-down: var(--accent);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Ensure background fully covers */
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg); /* Using solid background from blue theme variable */
+    min-height: 100%;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    display: flex;
+}
+
+/* -------------------------------------
+   SIDEBAR
+------------------------------------- */
+.sidebar {
+    width: 240px;
+    background: var(--panel2); /* Updated using the new variable value */
+    padding: 24px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-right: 1px solid rgba(255,255,255,0.07); /* Matched new border color */
+    z-index: 10;
+}
+
+.sidebar h2 {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.sidebar a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background .15s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.10); /* Matched new hover color */
+}
+
+/* -------------------------------------
+   MAIN CONTENT
+------------------------------------- */
+.main {
+    margin-left: 260px;
+    padding: 24px;
+    width: calc(100% - 260px);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    /* Added main gradient background from target theme */
+    background: var(--main-gradient);
+    background-attachment: fixed;
+}
+
+/* -------------------------------------
+   PROFILE HEADER
+------------------------------------- */
+.profile-header {
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-header h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+}
+
+/* -------------------------------------
+   FORMS
+------------------------------------- */
+form {
+    background: var(--panel);
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 900px;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.input-field label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.input-field input[type="text"],
+.input-field input[type="password"],
+.input-field input[type="file"] {
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text);
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Buttons */
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    /* Updated gradient to match the new accent color */
+    background: linear-gradient(90deg, var(--accent), rgba(78,168,255,0.7));
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: opacity .15s;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+/* Red Deactivate button */
+input[type="submit"].deactivate-btn,
+button.deactivate-btn {
+    /* Keeping the red style for delete/deactivate actions */
+    background: linear-gradient(90deg, #ff4b4b, #ff6b6b);
+}
+
+.error {
+    background: rgba(255,80,80,0.2);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    color: #ff9999;
+    font-weight: 600;
+}
+
+/* -------------------------------------
+   HEADERS (Change Password, Deactivate)
+------------------------------------- */
+h3 {
+    color: var(--accent);
+    margin-left: 4px;
+    margin-bottom: -8px;
+    font-size: 22px;
+}
+
+/* -------------------------------------
+   MOBILE
+------------------------------------- */
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 14px;
+        align-items: center;
+        background: var(--bg); /* Use solid background on mobile for simplicity */
+        background-attachment: scroll;
+    }
+
+    .profile-header,
+    form {
+        max-width: 100%;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+

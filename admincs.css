@@ -1,0 +1,247 @@
+/* ======================= GLOBAL THEME (MATCH LOGIN) ======================= */
+:root {
+    --bg: #050814;
+    --panel: #0c121e;
+    --panel2: #141b2e;
+    --accent: #4ea8ff;
+    --text: #e8f1ff;
+    --muted: #8fa3c3;
+    --radius: 12px;
+    --shadow: 0 12px 40px rgba(0,20,60,0.55);
+
+    --main-gradient: radial-gradient(circle at 50% 120%, #1e2840 0%, #0c121e 60%, var(--bg) 100%);
+    --error: #f04747;
+    --archive-color: #607D8B; /* New variable for Archive tone */
+}
+
+/* ======================= BODY & BACKGROUND ======================= */
+body {
+    font-family: "Verdana", "Roboto", Arial, sans-serif;
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Fixed background gradient */
+.gradient-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: var(--main-gradient);
+}
+
+/* ======================= PAGE TITLE ======================= */
+h2 {
+    color: var(--text);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* ======================= LEFT SIDEBAR ======================= */
+nav {
+    width: 220px;
+    background: var(--panel);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding-top: 30px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0 12px;
+    margin: 0;
+}
+
+nav ul li {
+    margin-bottom: 8px;
+}
+
+nav ul li a {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    font-weight: 600;
+}
+
+nav ul li a:hover {
+    background: rgba(78,168,255,0.15);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(78,168,255,0.3);
+}
+
+/* Optional: Style for a 'View Archived' link in the sidebar */
+nav ul li a.nav-archive-view {
+    color: var(--muted);
+    font-style: italic;
+}
+
+nav ul li a.nav-archive-view:hover {
+    background: rgba(96, 125, 139, 0.2);
+    color: var(--archive-color);
+}
+
+/* ======================= MAIN CONTENT ======================= */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    position: relative;
+    z-index: 5;
+}
+
+/* ======================= TABLE ======================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+th {
+    background: rgba(78,168,255,0.15);
+    color: var(--accent);
+    padding: 14px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+td {
+    padding: 14px;
+    color: var(--text);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+tr:hover td:not(tr.archived td) {
+    background: rgba(255,255,255,0.04);
+}
+
+/* ======================= ACTION BUTTONS (CLEANED AND ENHANCED) ======================= */
+a.action-btn {
+    /* Base styles */
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    border: 1px solid transparent;
+}
+
+a.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Specific Action Colors */
+.action-approve {
+    background: #2ecc71;
+    color: white;
+}
+.action-cancel {
+    background: #e67e22;
+    color: white;
+}
+.action-delete {
+    background: var(--error);
+    color: white;
+}
+
+/* 🗑️ Archive & Unarchive Actions */
+.action-archive {
+    /* Muted look for archiving - uses rgba of your desired archive color */
+    background: rgba(96, 125, 139, 0.4);
+    color: var(--muted);
+    border: 1px solid rgba(96, 125, 139, 0.6);
+}
+
+.action-archive:hover {
+    background: var(--archive-color);
+    color: white;
+}
+
+.action-unarchive {
+    /* Stronger, "bring back" color - uses the main accent */
+    background: var(--accent);
+    color: var(--bg); /* Dark text on bright background for contrast */
+    font-weight: 700;
+}
+
+.action-unarchive:hover {
+    background: var(--text); /* Brighter hover */
+    color: var(--panel);
+}
+
+/* ======================= STATUS LABELS ======================= */
+.status-approved {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #f39c12;
+    font-weight: bold;
+}
+
+.status-archived {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* ======================= IMAGE PREVIEW ======================= */
+img.thumb {
+    width: 60px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ======================= ARCHIVED ROW (ENHANCED) ======================= */
+tr.archived td {
+    background: var(--panel2); /* Use panel2 for a slightly darker distinction */
+    color: var(--muted);
+    font-style: italic;
+    opacity: 0.7; /* Visually push it to the background */
+    transition: opacity 0.2s;
+}
+
+tr.archived:hover td {
+    background: rgba(255,255,255,0.06);
+    opacity: 1; /* Bring it back to full visibility on hover */
+}
+
+/* ======================= LOGOUT LINK ======================= */
+.logout-link {
+    color: var(--error);
+    font-weight: 700;
+    padding: 12px 16px;
+    display: block;
+    text-decoration: none;
+    border-radius: var(--radius);
+    margin-top: 15px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.logout-link:hover {
+    background: rgba(240,71,71,0.15);
+    color: #fff;
+}

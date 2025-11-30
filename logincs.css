@@ -1,0 +1,138 @@
+/* -------------------------------------
+    GLOBAL THEME VARIABLES
+------------------------------------- */
+:root {
+    --bg: #050814; 
+    --panel: rgba(255,255,255,0.02); /* Used for the login card background */
+    --panel2: rgba(0,0,0,0.35); /* Used for input fields */
+    --accent: #4ea8ff; /* Primary Blue Accent */
+    --text: #e8f1ff;
+    --muted: #8fa3c3;
+    --radius: 12px;
+    --shadow: 0 12px 40px rgba(0,20,60,0.55);
+
+    /* Half-circle fixed gradient (The key visual effect) */
+    --main-gradient: radial-gradient(circle at 50% 120%, #1e2840 0%, #0c121e 60%, var(--bg) 100%);
+    
+    /* Error color */
+    --error: #f04747; 
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* -------------------------------------
+    BODY & BACKGROUND
+------------------------------------- */
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: "Verdana", "Roboto", Arial, sans-serif;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden; 
+}
+
+/* --- Fixed Half-Circle Gradient Element --- */
+.gradient-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; /* Place behind the login card */
+    
+    /* Apply the custom radial gradient */
+    background: var(--main-gradient);
+}
+
+/* -------------------------------------
+    LOGIN CARD STYLING
+------------------------------------- */
+.login-card {
+    /* Background matches your provided panel style */
+    background: #0c121e; /* Using a solid dark color derived from the gradient */
+    padding: 40px;
+    border-radius: var(--radius);
+    /* Shadow matches your provided shadow */
+    box-shadow: var(--shadow);
+    width: 380px;
+    text-align: center;
+    color: var(--text);
+    z-index: 10; /* Place the card above the background */
+    position: relative; 
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.login-card h2 {
+    color: var(--text);
+    margin: 5px 0 25px 0; 
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.form-error {
+    color: var(--error);
+    background-color: rgba(240, 71, 71, 0.2);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* Form inputs */
+.login-card form input[type="text"],
+.login-card form input[type="password"] {
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    /* Using a specific dark background for input fields */
+    background-color: #141b2e; 
+    color: var(--text);
+    font-size: 16px;
+}
+
+.login-card form input[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent); /* Use your accent color */
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    box-shadow: 0 4px 15px rgba(78, 168, 255, 0.3); /* Subtle button glow */
+}
+
+.login-card form input[type="submit"]:hover {
+    background-color: #3b98e6; /* Slightly darker shade of the accent color */
+    box-shadow: 0 4px 18px rgba(78, 168, 255, 0.5);
+}
+
+.muted {
+    margin-top: 25px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.muted a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.muted a:hover {
+    text-decoration: underline;
+    color: var(--text);
+}

@@ -1,0 +1,399 @@
+/* -------------------------------------
+    GLOBAL THEME (Blue Theme)
+------------------------------------- */
+:root {
+    --bg: #050814; 
+    --panel: rgba(255,255,255,0.02);
+    --panel2: rgba(0,0,0,0.35);
+    --accent: #4ea8ff;
+    --text: #e8f1ff;
+    --muted: #8fa3c3;
+    --radius: 12px;
+    --shadow: 0 12px 40px rgba(0,20,60,0.55);
+    --gap: 14px;
+    --pad: 22px;
+
+    --filter-panel-width: 240px;
+
+    --main-gradient: radial-gradient(circle at 50% 120%, #1e2840 0%, #0c121e 60%, #050814 100%);
+
+    --vote-up: var(--accent);
+    --vote-down: var(--accent);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html { height: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    display: flex;
+    min-height: 100%;
+}
+
+/* -------------------------------------
+    SIDEBAR (LEFT)
+------------------------------------- */
+.sidebar {
+    width: 240px;
+    background: var(--panel2);
+    padding: 24px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    z-index: 10;
+}
+
+.sidebar h2 {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.sidebar a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background .15s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.10);
+}
+
+.post-box-btn {
+    margin-top: auto;
+    padding: 12px 14px;
+    border: none;
+    background: var(--accent); 
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background .15s;
+}
+
+.post-box-btn:hover { background: #3b98e6; }
+
+/* -------------------------------------
+    MAIN CONTENT + RIGHT FILTER PANEL
+------------------------------------- */
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px - var(--filter-panel-width));
+    background: var(--main-gradient);
+    background-attachment: fixed;
+    display: flex;
+    padding: 24px;
+    gap: 20px;
+}
+
+/* Right Filter Panel */
+#filterPanel {
+    width: var(--filter-panel-width);
+    background: var(--panel2);
+    padding: 24px;
+    height: 100vh;
+    position: fixed;
+    right: 0;
+    top: 0;
+    border-left: 1px solid rgba(255,255,255,0.07);
+    z-index: 10;
+}
+
+#filterPanel h3 { color: var(--accent); }
+
+.filter-link {
+    display: block;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background .13s;
+}
+.filter-link:hover { background: rgba(255,255,255,0.10); }
+
+.filter-active {
+    background: var(--accent) !important;
+    color: #fff;
+}
+
+/* -------------------------------------
+    FEED GENERAL
+------------------------------------- */
+#feed {
+    flex: 1;
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* FEED CARD */
+.feed-card,
+.feed-card.profile-card {
+    background: var(--panel);
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Header (PFP + Name) */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.feed-card .post-header a .post-pfp {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.username-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+.username-link:hover { text-decoration: underline; }
+
+/* -------------------------------------
+    UNIFIED POST IMAGE FORMAT
+------------------------------------- */
+.feed-card img,
+.feed-card .main-post-image,
+.feed-card.profile-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Enforces 4:3 ratio across all post images */
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* -------------------------------------
+    PROFILE PAGE ELEMENTS
+------------------------------------- */
+.profile-header {
+    text-align: left;
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 900px;
+}
+
+.profile-header h1 {
+    margin: 10px 0 0;
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.profile-header p {
+    color: var(--muted);
+    margin: 4px 0 15px;
+}
+
+.profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+}
+
+/* FOLLOW BUTTON */
+.follow-btn {
+    padding: 10px 18px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.15s;
+}
+.follow-btn:hover { background: #3b98e6; }
+
+.unfollow-btn {
+    background: transparent;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+}
+.unfollow-btn:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+}
+
+/* Profile Posts Title */
+.profile-posts-title {
+    width: 100%;
+    max-width: 900px;
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    font-weight: 600;
+}
+
+/* -------------------------------------
+    ACTION BUTTONS
+------------------------------------- */
+.delete-btn,
+.vote-btn {
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.delete-btn { color: #ff6b6b; }
+.delete-btn:hover { text-decoration: none; }
+
+.vote-btn {
+    font-size: 1.2rem;
+    padding: 4px 6px;
+    color: var(--muted);
+    transition: opacity .15s;
+}
+.vote-btn:hover { opacity: 0.7; }
+
+.vote-up-active { color: var(--vote-up) !important; }
+.vote-down-active { color: var(--vote-down) !important; }
+
+/* -------------------------------------
+    MODAL (Create Post Box)
+------------------------------------- */
+#postOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+#postBox {
+    background: #0c121e;
+    padding: 20px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+}
+
+#postBox textarea,
+#postBox input[type="text"],
+#postBox select,
+#postBox input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #141b2e;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    font-size: 14px;
+    resize: vertical;
+}
+
+#postBox .button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#postBox button {
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    font-size: 14px;
+}
+
+#postBox button[type="submit"] {
+    background: var(--accent);
+    color: #fff;
+}
+
+#postBox button[type="button"] {
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+}
+
+#postBox .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+}
+#postBox .close-btn:hover { color: var(--text); }
+
+/* -------------------------------------
+    MOBILE
+------------------------------------- */
+@media(max-width: 700px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    #filterPanel { display: none; }
+
+    .main {
+        margin-left: 0;
+        padding: 14px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .profile-card,
+    .profile-header,
+    .profile-posts-title {
+        max-width: 100%;
+    }
+
+    #feed { max-width: 100%; }
+}
